@@ -1,0 +1,155 @@
+/* ====== Base ====== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --fundo: #14111f;
+  --superficie: #1f1a30;
+  --borda: #372f52;
+  --texto: #ece8f7;
+  --texto-suave: #a79fc2;
+  --destaque: #b184ff;
+  --destaque-2: #ff7ac6;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ====== Topo ====== */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 6%;
+  background: rgba(20, 17, 31, .92);
+  border-bottom: 1px solid var(--borda);
+  backdrop-filter: blur(6px);
+}
+
+.logo { font-weight: 700; font-size: 1.2rem; }
+.menu { display: flex; gap: 22px; }
+.menu a { color: var(--texto-suave); transition: color .2s; }
+.menu a:hover { color: var(--destaque); }
+
+/* ====== Hero ====== */
+.hero {
+  text-align: center;
+  padding: 90px 6% 80px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(177, 132, 255, .25), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(255, 122, 198, .2), transparent 45%);
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1.15;
+  max-width: 14em;
+  margin: 0 auto 16px;
+}
+
+.hero p { color: var(--texto-suave); max-width: 34em; margin: 0 auto 28px; font-size: 1.1rem; }
+
+/* ====== Botões ====== */
+.botao {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--destaque), var(--destaque-2));
+  color: #14111f;
+  font-weight: 700;
+  transition: transform .2s, box-shadow .2s;
+}
+.botao:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(177, 132, 255, .35); }
+.botao--pequeno { padding: 8px 18px; font-size: .9rem; }
+
+/* ====== Seções ====== */
+.secao { padding: 60px 6%; max-width: 1150px; margin: 0 auto; }
+.secao h2 { font-size: 1.8rem; margin-bottom: 6px; }
+.secao__sub { color: var(--texto-suave); margin-bottom: 28px; }
+
+/* ====== Grade de cards ====== */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform .25s, border-color .25s;
+}
+.card:hover { transform: translateY(-6px); border-color: var(--destaque); }
+
+.card__corpo { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.card h3 { font-size: 1.2rem; }
+.card p { color: var(--texto-suave); font-size: .95rem; }
+.card .botao { align-self: flex-start; }
+
+.nota { color: #ffd166 !important; font-weight: 600; }
+
+/* ====== Capas com imagem ====== */
+.capa-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover; /* corta o excesso sem esticar a imagem */
+  display: block;
+  background: #2b2442; /* cor de fundo enquanto a imagem carrega */
+}
+.capa-img--grande { height: 220px; border-radius: 12px; }
+
+/* ====== Tags ====== */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span {
+  font-size: .75rem;
+  padding: 3px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  color: var(--texto) !important;
+}
+
+/* ====== Destaque ====== */
+.destaque__caixa {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 26px;
+  align-items: center;
+  margin-top: 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 22px;
+}
+.destaque__caixa h3 { font-size: 1.5rem; margin-bottom: 8px; }
+.destaque__caixa p { color: var(--texto-suave); margin-bottom: 18px; }
+
+/* ====== Sobre e rodapé ====== */
+.sobre { color: var(--texto-suave); max-width: 40em; margin-top: 10px; }
+
+.rodape {
+  text-align: center;
+  padding: 26px 6%;
+  border-top: 1px solid var(--borda);
+  color: var(--texto-suave);
+  font-size: .9rem;
+}
+
+/* ====== Celular ====== */
+@media (max-width: 700px) {
+  .topo { justify-content: center; }
+  .hero { padding: 60px 6% 50px; }
+  .destaque__caixa { grid-template-columns: 1fr; }
+}
